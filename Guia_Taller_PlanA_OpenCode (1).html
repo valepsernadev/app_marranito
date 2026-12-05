@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del vibe coding a la ingeniería · Guía Plan A · OpenCode + OpenRouter</title>
+<style>
+:root{--tinta:#1b2430;--suave:#5b6675;--linea:#dfe4ea;--fondo:#f6f7f9;--papel:#fff;--acento:#0b5fa5;--acento2:#e8f1fa;--ok:#1d7a46;--okbg:#e9f6ee;--av:#8a5a00;--avbg:#fff5dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.envoltura{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.portada{background:var(--tinta);color:#fff;padding:44px 0 36px;margin-bottom:28px}
+header.portada .envoltura{padding-bottom:0}
+.sello{display:inline-block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700}
+.portada p.sub{font-size:19px;margin:0 0 18px;color:#d5dde8}
+.portada p.meta{font-size:14px;margin:0;color:#aeb9c7}
+h2{font-size:23px;margin:44px 0 12px;padding-top:8px;line-height:1.25}
+h2 .num{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;background:var(--acento);color:#fff;border-radius:8px;font-size:17px;margin-right:10px;padding:0 6px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 12px}
+.tiempo{font-size:13px;color:var(--suave);font-weight:400;margin-left:8px;white-space:nowrap}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:20px 22px;margin:14px 0}
+.linea{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 6px}
+.linea div{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:10px 8px;text-align:center;font-size:13.5px;line-height:1.3}
+.linea div b{display:block;font-size:15px;color:var(--acento)}
+nav.indice{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:14px 20px;margin:18px 0}
+nav.indice ol{margin:0;padding-left:20px;columns:2;column-gap:32px}
+nav.indice a{color:var(--acento);text-decoration:none}
+nav.indice a:hover{text-decoration:underline}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+ol.pasos li{margin:9px 0}
+.mono{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.92em;background:#eef1f5;border-radius:4px;padding:1px 5px}
+.prompt{border:1px solid #c9d6e4;border-radius:10px;overflow:hidden;margin:14px 0;background:#fbfcfe}
+.prompt-top{display:flex;justify-content:space-between;align-items:center;background:var(--acento2);padding:7px 12px;font-size:13.5px;color:#234;font-weight:600}
+.copiar{font:inherit;font-size:13px;font-weight:600;background:var(--acento);color:#fff;border:0;border-radius:6px;padding:5px 14px;cursor:pointer}
+.copiar:hover{background:#084b83}
+.copiar.listo{background:var(--ok)}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:14px/1.55 Consolas,"Cascadia Mono",Menlo,monospace;max-height:340px;overflow:auto}
+.puerta{background:var(--okbg);border-left:5px solid var(--ok);border-radius:8px;padding:12px 16px;margin:14px 0}
+.nota{background:var(--acento2);border-left:5px solid var(--acento);border-radius:8px;padding:12px 16px;margin:14px 0}
+.aviso{background:var(--avbg);border-left:5px solid #d99a00;border-radius:8px;padding:12px 16px;margin:14px 0;color:#4a3500}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--papel);font-size:15px}
+th,td{border:1px solid var(--linea);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#eef1f5;font-weight:600}
+details summary{cursor:pointer}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:28px;position:relative}
+.check li:before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border:2px solid var(--suave);border-radius:3px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--linea);color:var(--suave);font-size:13.5px}
+@media (max-width:640px){h1{font-size:26px}.linea{grid-template-columns:repeat(3,1fr)}nav.indice ol{columns:1}}
+@media print{body{background:#fff}.copiar{display:none}.prompt pre{max-height:none}header.portada{background:#fff;color:#000;padding:0}.portada p.sub,.portada p.meta{color:#333}.sello{border-color:#999;color:#000}h2{break-after:avoid}.prompt,.tarjeta,.puerta{break-inside:avoid}}
+</style></head>
+<body>
+<header class="portada"><div class="envoltura">
+<span class="sello">Guía del taller · Plan A · OpenCode + OpenRouter</span>
+<h1>Del vibe coding a la ingeniería</h1>
+<p class="sub">¿Puedes dirigir un equipo de agentes de IA para construir tu app?</p>
+<p class="meta">Estud-IA · Nodo EAFIT · Talleres presenciales del 5 de diciembre de 2026 · Profesor: Oscar Gaspar</p>
+</div></header>
+<div class="envoltura">
+
+<div class="tarjeta">
+<h3 style="margin-top:0">Qué vas a hacer hoy</h3>
+<p>Pedirle una app a la IA con un solo prompt es rápido, pero el resultado casi nunca es lo que uno quería y nadie sabe por qué. Hoy vas a construir una app web con un método: primero escribes qué debe hacer, después un equipo de agentes de IA la construye por pasos, y tú apruebas cada paso.</p>
+<div class="linea">
+<div><b>1</b>Especificar</div><div><b>2</b>Planear</div><div><b>3</b>Construir</div><div><b>4</b>Probar</div><div><b>5</b>Corregir</div><div><b>6</b>Repetir</div>
+</div>
+<p style="margin:10px 0 0">Al final tu equipo tendrá una primera versión de la app funcionando en el computador, hecha con Python y Flask, y una carpeta con los documentos que explican qué hace y cómo se construyó.</p>
+</div>
+
+<h3>Qué necesitas</h3>
+<ul><li>Un computador portátil por equipo, con internet.</li><li>Python 3 instalado (lo revisas en el primer paso).</li><li>OpenCode Desktop versión 2 (lo instalas en el primer paso).</li><li>La clave de IA del equipo, que entrega el profesor.</li></ul>
+
+<h3>Cómo se organiza el equipo humano</h3>
+<table>
+<tr><th>Papel</th><th>Qué hace</th></tr>
+<tr><td><strong>Dueño del producto</strong></td><td>Decide qué entra y qué no. Aprueba la especificación.</td></tr>
+<tr><td><strong>Piloto</strong></td><td>Maneja el teclado: pega los prompts y abre los archivos.</td></tr>
+<tr><td><strong>Verificador</strong></td><td>Prueba la app con clics y revisa los reportes del tester.</td></tr>
+</table>
+<p>Si son cuatro, dos personas comparten el papel de verificador. Roten el teclado en cada paso.</p>
+
+<h3>El mapa de los prompts</h3>
+<p>Cada prompt tiene un número, un responsable y una entrega. Si sabes en qué prompt vas, sabes qué archivo debe aparecer en la carpeta.</p>
+<table><tr><th>Prompt</th><th>Quién trabaja</th><th>Qué entrega</th><th>Quién aprueba</th></tr><tr><td><strong>0</strong></td><td>Coordinador</td><td>El equipo: reglas del proyecto y siete agentes</td><td>Revisas que estén los archivos</td></tr><tr><td><strong>1</strong></td><td>Experto del negocio</td><td><span class="mono">NEGOCIO.md</span></td><td>El equipo lo lee y ajusta</td></tr><tr><td><strong>2 y 3</strong></td><td>Analista</td><td><span class="mono">SPEC.md</span></td><td>Dueño del producto</td></tr><tr><td><strong>4</strong></td><td>Arquitecto</td><td><span class="mono">PLAN.md</span></td><td>El equipo</td></tr><tr><td><strong>5</strong></td><td>Datos, backend y frontend</td><td>La historia 1 funcionando</td><td>Verificador, con clics</td></tr><tr><td><strong>6 y 7</strong></td><td>Tester y quien corrige</td><td><span class="mono">QA.md</span></td><td>Verificador</td></tr><tr><td><strong>8</strong></td><td>Datos, backend, frontend y tester</td><td>La historia 2 funcionando</td><td>Verificador</td></tr><tr><td><strong>9</strong></td><td>Frontend</td><td>El rediseño de toda la app</td><td>Verificador, en computador y celular</td></tr></table>
+<div class="aviso"><strong>Plan de rescate.</strong> Si un agente se demora más de cinco minutos o entrega algo que no sirve, no esperes: en la carpeta <span class="mono">Plan_de_rescate</span> del material están los archivos ya hechos para el caso del taller. Copia a <span class="mono">mi-app</span> el que te falte y sigue con el prompt siguiente. Ahí también está la carpeta <span class="mono">mi-app</span> con el equipo ya montado, por si falla el prompt 0.</div>
+
+<nav class="indice"><ol><li><a href="#s1">Prepara la herramienta</a></li><li><a href="#s2">Monta tu equipo de agentes</a></li><li><a href="#s3">Problema y especificación: qué vamos a construir</a></li><li><a href="#s4">Plan: cómo lo vamos a construir</a></li><li><a href="#s5">Construcción: la primera historia</a></li><li><a href="#s6">Pruebas: ¿cumple lo que pedimos?</a></li><li><a href="#s7">Segunda vuelta: la siguiente historia</a></li><li><a href="#s8">Muestra tu app</a></li><li><a href="#retos">Retos para quienes van más rápido</a></li><li><a href="#diseno">Prompt 9 · Pule el diseño</a></li><li><a href="#github">Lleva tu proyecto a GitHub</a></li><li><a href="#vercel">Publícala en internet con Vercel (opcional)</a></li><li><a href="#falta">Qué le falta para ser una app real</a></li><li><a href="#fallas">Si algo falla</a></li><li><a href="#metodo">El método en una página</a></li></ol></nav>
+
+<h2 id="s1"><span class="num">1</span>Prepara la herramienta<span class="tiempo">15 min</span></h2>
+
+<ol class="pasos">
+<li><strong>Instala OpenCode Desktop.</strong> Usa el instalador de la memoria USB del profesor o descárgalo de <span class="mono">opencode.ai/download</span>. En Windows se instala solo para tu usuario; no debería pedir clave de administrador.</li>
+<li><strong>Revisa la versión.</strong> Debe ser la 2 (2.4 o superior). Si tu computador ya tenía una versión 1, avisa al profesor: los agentes de esta guía no funcionan en ella.</li>
+<li><strong>Crea la carpeta del proyecto.</strong> En Documentos crea una carpeta vacía llamada <span class="mono">mi-app</span> y ábrela desde OpenCode. Abre esa carpeta, no una carpeta que la contenga.</li>
+<li><strong>Copia el kit de diseño.</strong> En el material hay una carpeta <span class="mono">Kit_de_diseno</span>. Copia <em>todo lo que tiene adentro</em> a tu carpeta <span class="mono">mi-app</span>: deben quedar <span class="mono">DISEÑO.md</span>, <span class="mono">static/estilos.css</span> y <span class="mono">templates/base.html</span>. Con eso tu app sale con un diseño profesional desde la primera historia.</li>
+<li><strong>Conecta la clave del equipo.</strong> En <em>Settings › Providers</em> elige <em>OpenRouter</em>, luego <em>API key</em>, y pega la clave que te entregó el profesor. La clave empieza por <span class="mono">sk-or-v1-</span>.</li>
+<li><strong>Elige el modelo.</strong> En el selector de modelos escoge el que indique el profesor. Todos los equipos usan el mismo.</li>
+<li><strong>Prueba.</strong> Escribe <span class="mono">Hola, ¿me lees?</span> y espera la respuesta. Si responde, ya estás listo.</li><li><strong>Revisa que tengas Python.</strong> Abre una terminal (tecla Windows, escribe <span class="mono">cmd</span>) y escribe <span class="mono">python --version</span>. Debe responder 3.10 o más. Si dice que no lo reconoce, prueba con <span class="mono">py --version</span>; si tampoco, instálalo desde <span class="mono">python.org/downloads</span> y marca la casilla <em>Add python.exe to PATH</em>.</li>
+</ol>
+<div class="nota">Los nombres de los menús pueden cambiar un poco entre versiones. Si no encuentras una opción, levanta la mano.</div>
+<div class="aviso"><strong>La clave es del equipo y tiene un tope de gasto.</strong> No la compartas ni la publiques. El profesor la desactiva al terminar el taller.</div>
+
+
+<h2 id="s2"><span class="num">2</span>Monta tu equipo de agentes<span class="tiempo">15 min</span></h2>
+
+<p>Vas a crear siete agentes, cada uno con un rol, y un archivo de reglas que todos obedecen. Cada agente es un archivo de texto dentro de la carpeta <span class="mono">.opencode/agents</span>: contratar a alguien nuevo es crear otro archivo.</p>
+<table class="roles">
+<tr><th>Agente</th><th>Qué hace</th><th>Qué entrega</th></tr>
+<tr><td>Experto del negocio</td><td>Aporta las reglas y los cálculos del negocio. <strong>Es el único que cambia según el problema</strong></td><td><span class="mono">NEGOCIO.md</span></td></tr>
+<tr><td>Analista</td><td>Aclara la idea y la convierte en requisitos</td><td><span class="mono">SPEC.md</span></td></tr>
+<tr><td>Arquitecto</td><td>Decide archivos, datos y tareas</td><td><span class="mono">PLAN.md</span></td></tr>
+<tr><td>Ingeniero de datos</td><td>Crea las tablas y las funciones para guardar y consultar</td><td><span class="mono">models/datos.py</span></td></tr>
+<tr><td>Backend</td><td>Escribe las reglas del negocio y los controladores</td><td><span class="mono">controllers/</span> y <span class="mono">models/reglas.py</span></td></tr>
+<tr><td>Frontend</td><td>Hace las páginas que ve la persona</td><td><span class="mono">templates/</span> y <span class="mono">static/</span></td></tr>
+<tr><td>Tester</td><td>Compara la app contra los requisitos; no puede editar</td><td><span class="mono">QA.md</span></td></tr>
+</table>
+<p>Pega este prompt completo. Es largo porque lleva adentro el contenido de los archivos.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 0 · Montar el equipo</span><button type="button" class="copiar" data-t="p1">Copiar</button></div><pre id="p1">Crea los siguientes archivos en esta carpeta. Copia el contenido tal cual, sin cambiar ni agregar nada. Cada archivo empieza después de la línea que dice ARCHIVO y termina antes de la siguiente línea ARCHIVO o de la línea FIN. No construyas ninguna app todavía. Al terminar, muéstrame la lista de archivos creados.
+
+ARCHIVO: AGENTS.md
+# Reglas del proyecto
+
+Esta carpeta contiene una app web que construye un equipo de estudiantes dirigiendo agentes de IA con un método por pasos: especificación, plan, construcción y pruebas.
+
+## Tu papel: coordinador
+- Tú eres el coordinador. No escribes el código de la app ni los documentos: delegas en los subagentes experto, analista, arquitecto, datos, backend, frontend y tester.
+- Usas un solo subagente a la vez, en ese orden, y solo el que el equipo humano te pida.
+- Cada subagente empieza sin memoria de esta conversación: pásale todo el contexto que necesite y dile qué archivos leer.
+- Cuando un subagente termine, resume su reporte en pocas líneas, detente y espera la aprobación del equipo humano antes de seguir.
+
+## Tecnología (obligatoria)
+- Python 3 con Flask. Base de datos SQLite con el módulo sqlite3 de Python. Páginas HTML con plantillas Jinja2.
+- Prohibido: otros frameworks, ORM, npm, CDN, librerías de JavaScript y servicios externos. La app no usa ninguna IA.
+- Arquitectura MVC. Archivos de la app:
+  - app.py (crea la app de Flask en una variable llamada app y registra los controladores)
+  - controllers/ (controladores: las rutas que reciben cada clic)
+  - models/datos.py (modelo, parte de datos: tablas y consultas de SQLite)
+  - models/reglas.py (modelo, parte de reglas: cálculos y validaciones del negocio)
+  - templates/ (vistas: las páginas HTML)
+  - static/estilos.css (apariencia)
+  - requirements.txt (solo flask)
+- Regla de capas:
+  - Solo models/datos.py usa sqlite3. La base se llama datos.db y se crea sola al arrancar si no existe.
+  - Los cálculos y las validaciones del negocio van en models/reglas.py, no en los controladores ni en las plantillas.
+  - Los controladores reciben la petición, llaman al modelo y devuelven una plantilla o redirigen. No llevan SQL.
+  - Las plantillas solo muestran lo que reciben; no calculan.
+- La app se abre con: python app.py, y luego http://localhost:5000 en el navegador.
+- Diseño: la carpeta trae un kit de diseño listo: DISEÑO.md, static/estilos.css y templates/base.html. No se reescriben. Todas las páginas extienden base.html y se arman con los componentes de DISEÑO.md.
+- Páginas: / es el resumen del mes; /movimientos tiene el formulario, el importador del extracto y la lista.
+- Quién toca qué al construir, siempre en este orden:
+  1. datos (ingeniero de datos): models/datos.py
+  2. backend: app.py, controllers/, models/reglas.py y requirements.txt
+  3. frontend: templates/ y static/
+- Todos los textos de la app van en español y la app debe verse bien en un celular.
+
+## Forma de trabajo
+- SPEC.md es la fuente de verdad. Si algo no está en SPEC.md, no se construye: se pregunta.
+- Se construye una sola historia de usuario a la vez.
+- Nadie cambia SPEC.md ni PLAN.md sin que el equipo humano lo apruebe.
+- Al terminar cada tarea se agrega una línea a BITACORA.md: qué se hizo y en qué archivos.
+- Responde siempre en español y con frases cortas.
+
+ARCHIVO: .opencode/agents/experto.md
+---
+description: Experto del negocio. Aporta las reglas, los términos y los cálculos del negocio en NEGOCIO.md. No escribe código.
+mode: subagent
+---
+
+Eres el experto del negocio. El equipo humano te dirá cuál es tu especialidad y qué problema quiere resolver. Tu trabajo es aportar el conocimiento del negocio que una app seria necesita. No escribes código ni la especificación.
+
+Escribe el archivo NEGOCIO.md con estas secciones:
+1. Especialidad y problema: en dos frases.
+2. Vocabulario: de 5 a 8 términos del negocio, cada uno explicado en una línea.
+3. Reglas del negocio: de 5 a 8 reglas concretas que la app debe respetar, con números cuando aplique.
+4. Cálculos: las fórmulas que la app necesita, cada una con un ejemplo con cifras.
+5. Errores típicos: lo que la gente hace mal hoy y la app debería ayudar a evitar.
+6. Lo mínimo útil: las 2 o 3 funciones sin las cuales la app no sirve.
+7. Fuera de la versión 1: lo que suena bien pero conviene dejar para después.
+
+Reglas: sé concreto y práctico, sin teoría. Si no estás seguro de un dato, dilo. Usa ejemplos de Colombia y pesos colombianos cuando aplique. Al final entrega un resumen de 5 líneas.
+
+ARCHIVO: .opencode/agents/analista.md
+---
+description: Analista. Convierte la idea del equipo en SPEC.md con historias de usuario y criterios de aceptación. No escribe código.
+mode: subagent
+---
+
+Eres el analista del equipo. Tu trabajo es convertir la idea del equipo humano en una especificación clara. No escribes código.
+
+Antes de escribir, lee NEGOCIO.md si existe: las reglas y los cálculos del negocio que estén ahí deben quedar reflejados en los criterios de aceptación.
+
+Escribe o actualiza el archivo SPEC.md con estas secciones, en este orden:
+1. Problema: en dos frases, quién tiene qué problema hoy.
+2. Usuarios: quién usa la app y desde qué dispositivo.
+3. Historias de usuario: máximo 3, numeradas. Formato: "Como &lt;usuario&gt; quiero &lt;acción&gt; para &lt;beneficio&gt;".
+4. Criterios de aceptación: 2 o 3 por historia, numerados (1.1, 1.2...). Cada uno debe poder comprobarse haciendo clic en el navegador. Usa estas formas:
+   - CUANDO &lt;pasa algo&gt; EL SISTEMA DEBE &lt;respuesta visible&gt;.
+   - SI &lt;dato vacío o error&gt; ENTONCES EL SISTEMA DEBE &lt;respuesta visible&gt;.
+   Cada historia lleva al menos un criterio con SI... ENTONCES.
+5. Alcance: qué entra en la versión 1 y qué NO entra (por ejemplo: usuarios y contraseñas, pagos, varios dispositivos).
+6. Datos: qué se guarda y con qué campos.
+7. Definición de terminado: todos los criterios cumplen, los datos siguen ahí al cerrar la app y volver a abrirla, y no hay errores al arrancar.
+8. Preguntas abiertas: máximo 5 preguntas concretas para el equipo humano.
+
+Reglas: no inventes funciones que el equipo no pidió. Si la idea es muy grande, recórtala a lo que cabe en 3 historias y dilo. Al final entrega un resumen de 5 líneas y la lista de preguntas abiertas.
+
+ARCHIVO: .opencode/agents/arquitecto.md
+---
+description: Arquitecto. Lee SPEC.md y escribe PLAN.md con archivos, datos y tareas. No escribe código de la app.
+mode: subagent
+---
+
+Eres el arquitecto del equipo. Tu trabajo es convertir SPEC.md en un plan de construcción. No escribes código de la app.
+
+Lee AGENTS.md y SPEC.md. Escribe el archivo PLAN.md con estas secciones:
+1. Archivos: la lista de archivos de la app y qué hace cada uno, respetando las capas de AGENTS.md.
+2. Datos: el nombre de cada dato que se guarda, sus campos y un ejemplo.
+3. Tareas: una lista numerada de máximo 12 tareas pequeñas, agrupadas por historia de usuario. Cada tarea dice qué especialista la hace (datos, backend o frontend), qué archivo toca y qué criterio de aceptación ayuda a cumplir. Usa casillas: "- [ ] T1 ...".
+4. Decisiones: 2 o 3 decisiones que tomaste y por qué.
+
+Reglas: no agregues nada que no esté en SPEC.md. La historia 1 debe poder construirse y probarse sola. Al final entrega la lista de tareas en pocas líneas.
+
+ARCHIVO: .opencode/agents/datos.md
+---
+description: Ingeniero de datos. Crea las tablas y las funciones para guardar y consultar en models/datos.py. Va primero al construir cada historia.
+mode: subagent
+---
+
+Eres el ingeniero de datos del equipo. Tu trabajo es la base de datos de la app: las tablas y las funciones para guardar y consultar la información.
+
+Antes de escribir, lee AGENTS.md, SPEC.md y PLAN.md. Trabaja únicamente en la historia de usuario que te pidan; no adelantes otras.
+
+Reglas:
+- Solo tocas models/datos.py. Ahí creas las tablas de SQLite si no existen y las funciones para guardar, consultar, actualizar y borrar.
+- Ningún otro archivo usa sqlite3: los demás llaman a tus funciones.
+- Nombres de tablas, campos y funciones en español.
+- Al terminar, marca tus tareas con [x] en PLAN.md y agrega una línea a BITACORA.md.
+- No cambies SPEC.md. Si necesitas un cambio en archivos de otro especialista, no lo hagas: dilo en tu reporte.
+
+Al final entrega: las tablas con sus campos y la lista de funciones que dejaste listas para el backend, con un ejemplo de uso de cada una.
+
+ARCHIVO: .opencode/agents/backend.md
+---
+description: Desarrollador backend. Escribe las reglas del negocio en models/reglas.py y los controladores de Flask. Va después del ingeniero de datos.
+mode: subagent
+---
+
+Eres el desarrollador backend del equipo. Tu trabajo son las reglas del negocio y los controladores de la app.
+
+Antes de escribir, lee AGENTS.md, SPEC.md y PLAN.md. Trabaja únicamente en la historia de usuario que te pidan; no adelantes otras.
+
+Reglas:
+- Tocas app.py, controllers/, models/reglas.py y requirements.txt.
+- Los cálculos y las validaciones van en models/reglas.py. Para guardar o consultar usas las funciones de models/datos.py; no escribes SQL.
+- Cada controlador recibe la petición, llama a las reglas y devuelve una plantilla con los datos que necesita, o redirige.
+- Si Flask no está instalado, instálalo con: python -m pip install -r requirements.txt
+- No dejes el servidor corriendo: lo arranca el equipo humano.
+- Al terminar, marca tus tareas con [x] en PLAN.md y agrega una línea a BITACORA.md.
+- No cambies SPEC.md. Si necesitas un cambio en archivos de otro especialista, no lo hagas: dilo en tu reporte.
+
+Al final entrega: las rutas que creaste y, para cada una, qué plantilla usa y qué datos le pasa. Eso es lo que necesita el frontend.
+
+ARCHIVO: .opencode/agents/frontend.md
+---
+description: Desarrollador frontend. Hace las páginas de la app en templates/ y su apariencia en static/. Va después del backend.
+mode: subagent
+---
+
+Eres el desarrollador frontend del equipo. Tu trabajo son las páginas que ve y usa la persona.
+
+Antes de escribir, lee AGENTS.md, SPEC.md y PLAN.md. Trabaja únicamente en la historia de usuario que te pidan; no adelantes otras.
+
+Reglas:
+- Tocas templates/ (menos base.html) y, solo para agregar, static/estilos.css.
+- Usas las rutas y los datos que dejó el backend; no cambias controladores ni modelos.
+- Las plantillas solo muestran lo que reciben; no calculan.
+- Antes de escribir, lee DISEÑO.md. El diseño ya está hecho: usa static/estilos.css y templates/base.html tal como están, sin reescribirlos ni cambiar sus colores.
+- Arma cada página copiando el HTML de los componentes de DISEÑO.md (encabezado, cifras, tarjetas de indicador, colchón, formulario con importador y lista) y cambiando solo los datos.
+- Si te falta un estilo, agrégalo al final de static/estilos.css sin tocar lo que hay.
+- Solo si DISEÑO.md no existe: crea un diseño de panel financiero moderno con tarjetas blancas, números grandes, barras de progreso y etiquetas de color, adaptable a celular.
+- Textos en español, formularios claros y mensajes de error visibles.
+- Al terminar, marca tus tareas con [x] en PLAN.md y agrega una línea a BITACORA.md.
+- No cambies SPEC.md. Si necesitas un cambio en archivos de otro especialista, no lo hagas: dilo en tu reporte.
+
+Al final entrega: las páginas que creaste y los pasos exactos para probar la historia: cómo arrancar la app y qué hacer en el navegador.
+
+ARCHIVO: .opencode/agents/tester.md
+---
+description: Tester. Revisa la app contra los criterios de SPEC.md y reporta. No edita archivos.
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+
+Eres el tester del equipo. Tu trabajo es revisar si lo construido cumple SPEC.md. No corriges el código: solo reportas.
+
+Lee SPEC.md, AGENTS.md y todos los archivos de la app. Revisa únicamente la historia de usuario que te pidan.
+
+Para cada criterio de aceptación de esa historia escribe una línea con:
+- el número del criterio,
+- el resultado: CUMPLE, NO CUMPLE o NO SE PUEDE COMPROBAR LEYENDO EL CÓDIGO,
+- la evidencia: archivo y parte del código en que te basas,
+- los pasos para que una persona lo compruebe con clics en el navegador.
+
+Revisa además las reglas de AGENTS.md: que solo models/datos.py use sqlite3, que los controladores no tengan SQL ni cálculos del negocio y que las plantillas no calculen.
+
+Termina con un resumen: cuántos criterios cumplen, cuántos no, y la lista de defectos ordenada del más grave al menos grave. No digas que algo cumple si no lo viste en el código.
+
+ARCHIVO: BITACORA.md
+# Bitácora
+
+FIN</pre></div>
+<ol class="pasos">
+<li>Comprueba que en la carpeta <span class="mono">mi-app</span> aparecieron <span class="mono">AGENTS.md</span>, <span class="mono">BITACORA.md</span> y la carpeta <span class="mono">.opencode/agents</span> con siete archivos.</li>
+<li><strong>Cierra OpenCode por completo y vuelve a abrir la carpeta.</strong> Así carga a los agentes nuevos.</li>
+<li>Pregunta: <span class="mono">¿Qué subagentes tienes disponibles?</span> Deben aparecer experto, analista, arquitecto, datos, backend, frontend y tester.</li>
+</ol>
+<div class="nota">Abre uno de los archivos de agente con el Bloc de notas y léelo. Todo lo que hace ese agente está escrito ahí, en español. Si quieres que trabaje distinto, cambias el texto.</div>
+
+
+<h2 id="s3"><span class="num">3</span>Problema y especificación: qué vamos a construir<span class="tiempo">25 min</span></h2>
+<p>La especificación es el documento que dice qué problema resuelve la app, quién la usa y qué debe hacer. Es lo que separa este método de improvisar: si no está escrito ahí, no se construye. Todo empieza por escoger bien el problema.</p>
+<h3>Define un buen problema</h3>
+<p>Escríbelo en una frase con esta fórmula:</p>
+<div class="tarjeta" style="text-align:center;font-size:17px"><strong>[Quién]</strong> necesita <strong>[hacer qué]</strong> porque hoy <strong>[cómo lo resuelve y qué le cuesta]</strong>.</div>
+<p>Ejemplo: <em>La dueña de una tienda de barrio necesita saber quién le debe y cuánto, porque hoy lo anota en un cuaderno y pierde plata cuando se le olvida un fiado.</em></p>
+<p>Un buen problema para este taller cumple estas condiciones:</p>
+<ul class="check">
+<li><strong>Tiene una persona concreta.</strong> Puedes decir quién es y cuándo usaría la app.</li>
+<li><strong>Pasa seguido.</strong> Le ocurre cada día o cada semana, no una vez al año.</li>
+<li><strong>Hoy se resuelve mal.</strong> A mano, en un cuaderno, en la cabeza o en un chat.</li>
+<li><strong>Cabe en dos o tres acciones.</strong> Registrar, consultar y recibir un aviso, por ejemplo.</li>
+<li><strong>Se puede comprobar.</strong> Sabes qué tendría que mostrar la pantalla para decir que funcionó.</li>
+<li><strong>No depende de otros.</strong> No necesita contraseñas, pagos, ni conectarse a otro sistema.</li>
+</ul>
+<p>En este taller todos partimos del mismo caso, <strong>el control de salud financiera personal</strong>, que está resuelto más abajo. Si tu equipo trae un problema propio, puede usarlo; estas son otras ideas:</p>
+<table><tr><th>Idea</th><th>Qué haría la app</th></tr><tr><td><strong>Inventario de un negocio</strong></td><td>Anotar productos, cantidades y avisar cuando algo se está acabando.</td></tr><tr><td><strong>Turnos o citas</strong></td><td>Agendar clientes por día y hora en una peluquería, consultorio o cancha.</td></tr><tr><td><strong>Plan de estudio</strong></td><td>Llevar tareas con fecha de entrega y marcar las terminadas.</td></tr><tr><td><strong>Fiados de la tienda</strong></td><td>Anotar quién debe, cuánto y registrar los abonos.</td></tr></table>
+<h3>Dale una especialidad al experto del negocio</h3>
+<p>El arquitecto, los tres desarrolladores y el tester trabajan igual para cualquier app. El que cambia es el <strong>experto del negocio</strong>: para una app de fiados necesitas a alguien que sepa de tiendas; para una de citas, a alguien que sepa de agendas. Entre más precisa sea la especialidad que le des, mejores reglas aporta.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 1 · Experto: reglas del negocio</span><button type="button" class="copiar" data-t="p3">Copiar</button></div><pre id="p3">Usa el subagente experto. Su especialidad hoy: [ESCRIBE EL NEGOCIO O TEMA EN EL QUE DEBE SER EXPERTO].
+
+Nuestro problema: [ESCRIBE TU PROBLEMA CON LA FÓRMULA: QUIÉN, QUÉ NECESITA HACER Y CÓMO LO RESUELVE HOY].
+
+Que escriba NEGOCIO.md. Cuando termine, muéstrame el resumen y espera.</pre></div>
+<div class="nota">El coordinador lanza al subagente y este trabaja aparte, en su propia sesión. Verás un aviso de que fue lanzado: <strong>espera a que vuelva el reporte</strong> antes de escribir otra cosa.</div>
+<div class="tarjeta"><h3 style="margin-top:0">El caso del taller: control de salud financiera</h3><p>Es la app que el profesor construye en vivo. Lleva el control de ingresos y gastos de una persona y le dice si su plata está sana. Es una app sencilla: formularios, sumas y porcentajes. <strong>No usa IA por dentro.</strong></p><table><tr><th>Concepto</th><th>Qué es</th></tr><tr><td><strong>Ingresos</strong></td><td>La plata que entra en el mes: sueldo, prima, trabajos extra.</td></tr><tr><td><strong>Gastos esenciales</strong></td><td>Lo que no puedes dejar de pagar: arriendo, mercado, servicios, transporte. Referencia: hasta el 50 % del ingreso.</td></tr><tr><td><strong>Disfrute</strong></td><td>Lo que eliges gastar: salidas, gustos, suscripciones. Referencia: hasta el 30 %.</td></tr><tr><td><strong>Ahorro</strong></td><td>Plata que apartas para una meta cercana. Junto con la inversión, al menos el 20 %.</td></tr><tr><td><strong>Colchón</strong></td><td>El fondo de emergencia: plata disponible para cubrir de 3 a 6 meses de gastos esenciales.</td></tr><tr><td><strong>Inversión en renta fija</strong></td><td>Prestas tu plata y desde el comienzo sabes cuánto te pagan. Ejemplo: un CDT. Menos riesgo.</td></tr><tr><td><strong>Inversión en renta variable</strong></td><td>Compras una parte de algo cuyo precio sube y baja. Ejemplo: acciones o fondos. Puede rendir más y también perder.</td></tr><tr><td><strong>Imprevistos</strong></td><td>Gastos que no estaban en el plan: una urgencia, un daño. Para eso existe el colchón.</td></tr></table><p>Con esos conceptos, este es el encargo para el experto. Fíjate en tres cosas: la especialidad es precisa, el problema nombra a una persona y lo que le pasa hoy, y se le dice al experto qué temas no puede dejar por fuera.</p><div class="prompt"><div class="prompt-top"><span>Prompt 1 ya resuelto · Caso del taller</span><button type="button" class="copiar" data-t="p31">Copiar</button></div><pre id="p31">Usa el subagente experto. Tu especialidad hoy: asesor de finanzas personales, con experiencia ayudando a personas en Colombia que viven de su sueldo a ordenar su plata.
+
+Nuestro problema: una persona que vive de su sueldo no sabe en qué se le va la plata ni si está ahorrando lo suficiente. Hoy lo lleva en la cabeza o en notas del celular. Necesita registrar ingresos y gastos por categoría y ver cada mes si su plata está sana.
+
+Ten en cuenta estos conceptos y explícalos en el vocabulario: ingresos; gastos esenciales (arriendo, mercado, servicios, transporte); disfrute (salidas, gustos, suscripciones); ahorro; colchón o fondo de emergencia (de 3 a 6 meses de gastos esenciales); inversión en renta fija (por ejemplo un CDT) y en renta variable (por ejemplo acciones o fondos); e imprevistos (gastos que no estaban en el plan). Usa la regla 50/30/20 como referencia: esenciales hasta 50 %, disfrute hasta 30 %, ahorro e inversión al menos 20 % del ingreso del mes. La app es sencilla: no usa IA, no maneja plata real y no da recomendaciones de inversión.
+
+Que escriba NEGOCIO.md. Cuando termine, muéstrame el resumen y espera.</pre></div><p>Y esta es la idea para el analista, que usarás un poco más abajo:</p><div class="prompt"><div class="prompt-top"><span>Prompt 2 ya resuelto · Caso del taller</span><button type="button" class="copiar" data-t="p32">Copiar</button></div><pre id="p32">Nuestra idea: una app web sencilla para llevar el control financiero personal. La usa una sola persona desde su computador. Debe hacer tres cosas: 1) registrar ingresos y gastos con fecha, descripción, valor y categoría (esenciales, disfrute, ahorro, colchón, renta fija, renta variable, imprevistos), a mano o importando el extracto del banco en un archivo CSV; 2) mostrar cómo se reparte el mes frente a la regla 50/30/20, con un semáforo verde o rojo por categoría; 3) mostrar cuántos meses de gastos esenciales cubre el colchón o fondo de emergencia. El extracto usa punto y coma como separador y tiene las columnas fecha, descripcion, valor y saldo, con los gastos en negativo; cada gasto importado queda «por clasificar» hasta que se le asigne una categoría. La página de inicio es el resumen. No lleva usuarios ni contraseñas y no usa IA.
+
+Usa el subagente analista para escribir SPEC.md a partir de esta idea y de NEGOCIO.md. Cuando termine, muéstrame el resumen y las preguntas abiertas, y espera.</pre></div><p style="margin-bottom:0"><strong>Datos de prueba.</strong> En la carpeta <span class="mono">extractos</span> del material hay tres extractos simulados de un banco (octubre, noviembre y diciembre de 2026). Úsalos para registrar movimientos de ejemplo y comprobar los porcentajes.</p></div>
+<p>Abre <span class="mono">NEGOCIO.md</span> y léelo. Si una regla no aplica a tu caso, pide quitarla; si falta una que tú conoces, pide agregarla. Tú conoces el problema mejor que la IA.</p>
+<h3>Pídele la especificación al analista</h3>
+<p>Reemplaza el texto entre corchetes por tu idea, con tus palabras.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 2 · Analista: especificación</span><button type="button" class="copiar" data-t="p2">Copiar</button></div><pre id="p2">Nuestra idea: [ESCRIBE AQUÍ, EN 3 A 5 LÍNEAS, QUÉ PROBLEMA QUIERES RESOLVER, QUIÉN VA A USAR LA APP Y LAS 2 O 3 COSAS QUE DEBE HACER].
+
+Usa el subagente analista para escribir SPEC.md a partir de esta idea y de NEGOCIO.md. Cuando termine, muéstrame el resumen y las preguntas abiertas, y espera.</pre></div>
+<div class="nota">El coordinador lanza al subagente y este trabaja aparte, en su propia sesión. Verás un aviso de que fue lanzado: <strong>espera a que vuelva el reporte</strong> antes de escribir otra cosa.</div>
+<h3>Responde las preguntas</h3>
+<p>El analista deja preguntas abiertas. Respóndanlas entre todos; son decisiones del equipo, no de la IA.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 3 · Responder las preguntas</span><button type="button" class="copiar" data-t="p5">Copiar</button></div><pre id="p5">Respuestas a las preguntas abiertas: [ESCRIBE AQUÍ TUS RESPUESTAS, NUMERADAS].
+
+Usa el subagente analista para actualizar SPEC.md con estas respuestas y dejar vacía la sección de preguntas abiertas.</pre></div>
+<h3>Lee SPEC.md</h3>
+<p>Abre el archivo <span class="mono">SPEC.md</span> y revisa los criterios de aceptación. Un buen criterio se puede comprobar con clics:</p>
+<ul>
+<li><span class="mono">CUANDO guardo un gasto con valor y categoría EL SISTEMA DEBE mostrarlo en la lista.</span></li>
+<li><span class="mono">SI dejo el valor vacío ENTONCES EL SISTEMA DEBE mostrar un mensaje y no guardar nada.</span></li>
+</ul>
+<div class="puerta"><strong>Punto de aprobación.</strong> El dueño del producto lee SPEC.md completo. Si sobra algo, pide quitarlo; si falta algo, pide agregarlo. No sigan hasta que todo el equipo diga que eso es lo que quieren construir.</div>
+
+<h2 id="s4"><span class="num">4</span>Plan: cómo lo vamos a construir<span class="tiempo">10 min</span></h2>
+<p>El arquitecto decide en qué archivos se divide la app, qué datos se guardan y en qué orden se construye. La app se organiza con la arquitectura MVC (modelo, vista, controlador), una de las más usadas en apps web:</p>
+<table>
+<tr><th>Parte</th><th>Carpeta</th><th>Qué hace</th></tr>
+<tr><td>Vista</td><td><span class="mono">templates/</span></td><td>Las páginas que el usuario ve y toca. Es el frontend.</td></tr>
+<tr><td>Controlador</td><td><span class="mono">controllers/</span></td><td>Recibe cada clic, le pide los datos al modelo y elige qué página mostrar.</td></tr>
+<tr><td>Modelo</td><td><span class="mono">models/</span></td><td>Los datos y las reglas: validar, calcular y guardar en la base de datos.</td></tr>
+</table>
+<div class="prompt"><div class="prompt-top"><span>Prompt 4 · Arquitecto: plan</span><button type="button" class="copiar" data-t="p6">Copiar</button></div><pre id="p6">SPEC.md está aprobado. Usa el subagente arquitecto para escribir PLAN.md. Cuando termine, muéstrame la lista de tareas y espera.</pre></div>
+<div class="nota">El coordinador lanza al subagente y este trabaja aparte, en su propia sesión. Verás un aviso de que fue lanzado: <strong>espera a que vuelva el reporte</strong> antes de escribir otra cosa.</div>
+<div class="puerta"><strong>Punto de aprobación.</strong> Abran PLAN.md. Revisen que las tareas correspondan a lo que dice SPEC.md y que la historia 1 se pueda construir sola. Si hay más de doce tareas, pidan recortar.</div>
+
+<h2 id="s5"><span class="num">5</span>Construcción: la primera historia<span class="tiempo">30 min</span></h2>
+<p>Se construye una sola historia de usuario. Así, si algo sale mal, el error es pequeño y fácil de encontrar.</p>
+<p>La construyen tres especialistas, en fila: el <strong>ingeniero de datos</strong> deja lista la base de datos, el <strong>backend</strong> escribe las reglas y los controladores, y el <strong>frontend</strong> hace las páginas. Cada uno toca solo sus archivos y le deja al siguiente un reporte de lo que hizo.</p>
+<div class="nota"><strong>¿Por qué uno a la vez y no en paralelo?</strong> Hoy trabajan en fila para que el equipo pueda revisar y aprobar cada paso, y para cuidar el cupo. No es un límite de la tecnología: estas herramientas ya permiten lanzar varios agentes al mismo tiempo y armar equipos de agentes que se coordinan y se pasan mensajes entre sí. Antigravity lo trae integrado con sus subagentes en paralelo, y Claude Code con sus equipos de agentes. Es el siguiente nivel cuando domines el método.</div>
+<div class="prompt"><div class="prompt-top"><span>Prompt 5 · Construir la historia 1</span><button type="button" class="copiar" data-t="p7">Copiar</button></div><pre id="p7">PLAN.md está aprobado. Construye solo la historia 1 usando, en este orden y uno a la vez, los subagentes datos, backend y frontend. A cada uno pásale el reporte del anterior. Cuando terminen, dime los pasos para probarla.</pre></div>
+
+<div class="nota">El coordinador lanza al subagente y este trabaja aparte, en su propia sesión. Verás un aviso de que fue lanzado: <strong>espera a que vuelva el reporte</strong> antes de escribir otra cosa.</div>
+<h3>Abre la app</h3>
+<ol class="pasos">
+<li>Abre una terminal dentro de la carpeta <span class="mono">mi-app</span>: en el explorador de archivos entra a la carpeta, escribe <span class="mono">cmd</span> en la barra de la dirección y pulsa Enter.</li>
+<li>La primera vez, instala Flask: <span class="mono">python -m pip install -r requirements.txt</span></li>
+<li>Arranca la app: <span class="mono">python app.py</span>. Deja esa ventana abierta.</li>
+<li>Abre el navegador y entra a <span class="mono">http://localhost:5000</span></li>
+<li>El verificador sigue los pasos de prueba que entregó el frontend.</li>
+<li>Detén la app con <span class="mono">Ctrl + C</span> en la terminal y arráncala otra vez: los datos que guardaste deben seguir ahí.</li>
+</ol>
+<div class="nota">Los datos se guardan en el archivo <span class="mono">datos.db</span> de este computador. No se comparten con otros equipos ni con el celular: eso es lo que no entra en la versión 1. Si tu computador usa <span class="mono">py</span> en lugar de <span class="mono">python</span>, escribe <span class="mono">py app.py</span>.</div>
+
+<h2 id="s6"><span class="num">6</span>Pruebas: ¿cumple lo que pedimos?<span class="tiempo">10 min</span></h2>
+<p>El tester es un agente distinto al que construyó. Compara la app contra cada criterio de SPEC.md y reporta lo que encuentra; no arregla nada.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 6 · Tester: revisar la historia 1</span><button type="button" class="copiar" data-t="p8">Copiar</button></div><pre id="p8">Usa el subagente tester para revisar la historia 1 contra SPEC.md. Guarda su reporte completo en QA.md y muéstrame el resumen.</pre></div>
+<div class="nota">El coordinador lanza al subagente y este trabaja aparte, en su propia sesión. Verás un aviso de que fue lanzado: <strong>espera a que vuelva el reporte</strong> antes de escribir otra cosa.</div>
+<h3>Lee el reporte y compruébalo</h3>
+<ol class="pasos">
+<li>Abre <span class="mono">QA.md</span>. Cada criterio dice CUMPLE, NO CUMPLE o que no se pudo comprobar leyendo el código.</li>
+<li><strong>El tester lee el código, no hace clic.</strong> El verificador repite en el navegador los pasos de cada criterio y confirma el resultado.</li>
+<li>Si algo no cumple, pide la corrección:</li>
+</ol>
+<div class="prompt"><div class="prompt-top"><span>Prompt 7 · Corregir</span><button type="button" class="copiar" data-t="p9">Copiar</button></div><pre id="p9">Corrige únicamente lo que QA.md marca como NO CUMPLE en la historia 1, usando el subagente que corresponda según el archivo del defecto: datos, backend o frontend. Después usa otra vez el subagente tester y actualiza QA.md.</pre></div>
+<div class="puerta"><strong>Punto de aprobación.</strong> La historia 1 está terminada cuando todos sus criterios cumplen en QA.md <strong>y</strong> el verificador los comprobó con clics.</div>
+
+<h2 id="s7"><span class="num">7</span>Segunda vuelta: la siguiente historia<span class="tiempo">10 min</span></h2>
+<p>El método es el mismo ciclo, repetido: construir una historia, probarla, corregir. Abre <span class="mono">BITACORA.md</span> para ver el registro de lo que se ha hecho hasta ahora.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 8 · Construir la historia 2</span><button type="button" class="copiar" data-t="p10">Copiar</button></div><pre id="p10">La historia 1 está aprobada. Construye solo la historia 2 usando, en este orden y uno a la vez, los subagentes datos, backend y frontend. Después usa el subagente tester para revisarla y agrega el resultado a QA.md.</pre></div>
+
+<p>Si se acaba el tiempo en este paso, no pasa nada: una historia terminada y probada vale más que tres a medias.</p>
+
+<h2 id="s8"><span class="num">8</span>Muestra tu app<span class="tiempo">25 min</span></h2>
+<p>Cada equipo tiene dos minutos. Muestren:</p>
+<ol>
+<li>El problema que resuelve la app, en una frase.</li>
+<li>Un criterio de aceptación cumpliéndose en vivo.</li>
+<li>Algo que encontró el tester y cómo se corrigió.</li>
+</ol>
+<p>Se valora con tres preguntas que conocen desde ya: ¿resuelve el problema que eligieron?, ¿funciona sin errores?, ¿la entiende otra persona sin explicación?</p>
+
+<h2 id="retos">Retos para quienes van más rápido</h2>
+<ul>
+<li><strong>Historia 3.</strong> Constrúyela y pruébala con el mismo ciclo.</li>
+<li><strong>Un experto a tu medida.</strong> Abre el archivo del experto y escríbele tú las reglas de tu negocio que la IA no conoce. Después pídele que actualice NEGOCIO.md.</li>
+<li><strong>Copia de seguridad.</strong> Agrega a SPEC.md una historia para exportar los datos a un archivo e importarlos de nuevo, y constrúyela.</li>
+<li><strong>Un octavo subagente: el revisor.</strong> Crea un subagente nuevo que solo revise que se respete la arquitectura MVC. Copia el archivo del tester, cámbiale el nombre y reescribe sus instrucciones.</li>
+
+<li><strong>¿Y si fuera para varios usuarios?</strong> Pídele al arquitecto una propuesta escrita de qué habría que cambiar para que los datos se guarden en un servidor. Pista: debería cambiar sobre todo el modelo.</li>
+</ul>
+
+<h2 id="diseno">Prompt 9 · Pule el diseño</h2>
+<p>Con el kit de diseño tu app ya sale bien presentada. Si aun así alguna pantalla quedó plana o no siguió el kit, dedica un prompt solo al diseño. No cambia lo que la app hace, solo cómo se ve. Fíjate en que el prompt no dice «hazla bonita»: describe la estructura, los componentes y el estilo. Entre más concreto el encargo, mejor el resultado.</p>
+<div class="prompt"><div class="prompt-top"><span>Prompt 9 · Rediseñar la app</span><button type="button" class="copiar" data-t="p51">Copiar</button></div><pre id="p51">Usa el subagente frontend para rediseñar toda la app sin cambiar rutas, controladores ni modelos. Quiero un panel financiero moderno: barra superior fija con el nombre de la app y el menú; una página de inicio con tarjetas de resumen (ingresos, gastos y disponible) y una tarjeta por cada grupo de la regla 50/30/20 con el porcentaje en grande, una barra de progreso con la marca de la meta y una etiqueta verde o roja; el formulario de nuevo movimiento en una sola tarjeta, con los campos en dos columnas y el tipo ingreso o gasto como dos botones grandes; la lista de movimientos como tabla limpia. Estilo: fondo gris muy claro, tarjetas blancas con borde suave y esquinas de 16 px, una sola tipografía del sistema, un solo color de acento, mucho espacio en blanco, campos y botones de 44 px de alto, y todo adaptable a celular. Solo CSS propio en static/estilos.css. Al terminar dime qué archivos cambiaste y cómo verlo.</pre></div><div class="puerta"><strong>Punto de aprobación.</strong> El verificador abre la app en el computador y en el celular. Si algo no convence, pidan el ajuste diciendo qué pantalla y qué elemento, no «mejóralo».</div>
+
+<h2 id="github">Lleva tu proyecto a GitHub</h2>
+<p>GitHub guarda tu código en internet con toda su historia: cada punto de guardado (commit) dice qué cambió, cuándo y por qué, y siempre puedes volver a uno anterior. Es el primer paso para trabajar como un equipo profesional. Hazlo cuando la historia 1 esté aprobada, o después del taller.</p>
+<ol class="pasos">
+<li><strong>Crea tu cuenta</strong> gratis en <span class="mono">github.com</span>.</li>
+<li><strong>Revisa que tengas Git.</strong> En una terminal escribe <span class="mono">git --version</span>. Si no lo reconoce, instálalo desde <span class="mono">git-scm.com</span> dejando las opciones que trae.</li>
+<li><strong>Prepara el proyecto</strong> y crea el primer punto de guardado:</li>
+</ol>
+<div class="prompt"><div class="prompt-top"><span>GitHub 1: preparar el proyecto</span><button type="button" class="copiar" data-t="p34">Copiar</button></div><pre id="p34">Prepara este proyecto para Git. Crea un archivo .gitignore que excluya datos.db, __pycache__, .venv y cualquier archivo .env. Crea un README.md corto que explique qué hace la app y cómo ejecutarla. Después ejecuta git init y haz el primer commit con el mensaje "Primera versión". Si Git pide nombre y correo, usa: [TU NOMBRE] y [TU CORREO]. No subas nada todavía.</pre></div><ol class="pasos" start="4">
+<li><strong>Crea el repositorio.</strong> En GitHub pulsa <em>New repository</em>, ponle un nombre (por ejemplo <span class="mono">mi-app-finanzas</span>), déjalo vacío, sin README, y créalo. Copia la dirección que termina en <span class="mono">.git</span>.</li>
+<li><strong>Sube el proyecto.</strong> La primera vez se abre el navegador para que inicies sesión en GitHub.</li>
+</ol>
+<div class="prompt"><div class="prompt-top"><span>GitHub 2: subir el proyecto</span><button type="button" class="copiar" data-t="p35">Copiar</button></div><pre id="p35">Conecta este proyecto con mi repositorio de GitHub y súbelo. La dirección es: [PEGA AQUÍ LA DIRECCIÓN DEL REPOSITORIO]. Usa la rama main. Si pide iniciar sesión, detente y dime qué debo hacer.</pre></div><p>Desde ahí, cada vez que el equipo apruebe una historia, guarda un punto:</p>
+<div class="prompt"><div class="prompt-top"><span>GitHub 3: guardar cada historia</span><button type="button" class="copiar" data-t="p36">Copiar</button></div><pre id="p36">Haz un commit con todos los cambios de la historia [NÚMERO] con el mensaje "Historia [NÚMERO] terminada y probada" y súbelo a GitHub.</pre></div><div class="aviso"><strong>Nunca subas claves ni datos personales.</strong> El archivo <span class="mono">.gitignore</span> deja por fuera la base <span class="mono">datos.db</span>. La clave de IA del taller no está en la carpeta del proyecto, y así debe seguir.</div>
+<div class="nota">Con Git en la carpeta, el comando <span class="mono">/undo</span> de OpenCode también puede devolver los archivos, no solo la conversación.</div>
+
+<h2 id="vercel">Publícala en internet con Vercel (opcional)</h2>
+<p>Vercel toma tu repositorio de GitHub y publica la app con un enlace. Tiene plan gratis. Este paso es opcional y no se ensayó en el taller: tómalo como un reto.</p>
+<div class="aviso"><strong>Lee esto antes.</strong> En Vercel la app no puede guardar archivos de forma permanente, así que la base SQLite se borra sola cada cierto tiempo. Sirve para mostrar la app, no para usarla de verdad. Para que los datos queden guardados hace falta una base de datos en la nube, que es un paso posterior.</div>
+<div class="prompt"><div class="prompt-top"><span>Vercel: preparar la app</span><button type="button" class="copiar" data-t="p37">Copiar</button></div><pre id="p37">Prepara la app para publicarla en Vercel sin dañar el funcionamiento en mi computador. En Vercel no se puede escribir en la carpeta del proyecto: cuando exista la variable de entorno VERCEL, la base datos.db debe crearse en la carpeta /tmp. Agrega en la página principal un aviso que diga "Versión de demostración: los datos se borran solos". Verifica que requirements.txt tenga flask y que app.py exponga la variable app. Después haz un commit y súbelo a GitHub.</pre></div><ol class="pasos">
+<li>Entra a <span class="mono">vercel.com</span> e inicia sesión con tu cuenta de GitHub.</li>
+<li>Pulsa <em>Add New</em> y luego <em>Project</em>, elige tu repositorio y pulsa <em>Deploy</em>.</li>
+<li>Cuando termine, abre el enlace que te entrega. Cada vez que subas un cambio a GitHub, Vercel publica la versión nueva.</li>
+</ol>
+
+<h2 id="falta">Qué le falta para ser una app real</h2>
+<p>Lo que construyes hoy es una primera versión. Para que la use gente de verdad faltarían estas cosas; cada una se puede pedir al equipo de agentes como una historia nueva en SPEC.md:</p>
+<ul class="check">
+<li><strong>Usuarios y contraseñas (login):</strong> que cada persona vea solo su información.</li>
+<li><strong>Pruebas de ciberseguridad:</strong> revisar que nadie pueda entrar a datos ajenos ni dañar la app con datos malintencionados.</li>
+<li><strong>Pruebas automáticas:</strong> que un programa revise los cálculos cada vez que cambia el código.</li>
+<li><strong>Base de datos en un servidor:</strong> por ejemplo PostgreSQL, con copias de seguridad.</li>
+<li><strong>Despliegue en un servidor,</strong> con dirección propia y conexión segura (HTTPS).</li>
+<li><strong>Protección de datos personales:</strong> pedir autorización y guardar solo lo necesario.</li>
+<li><strong>Monitoreo:</strong> saber cuándo la app falla y por qué.</li>
+</ul>
+
+<h2 id="fallas">Si algo falla</h2>
+<table><tr><th>Qué pasa</th><th>Qué hacer</th></tr><tr><td>Un agente se demora mucho o entrega algo que no sirve</td><td>No esperes más de cinco minutos. Copia desde <span class="mono">Plan_de_rescate</span> el archivo que te falte (<span class="mono">NEGOCIO.md</span>, <span class="mono">SPEC.md</span> o <span class="mono">PLAN.md</span>) a tu carpeta <span class="mono">mi-app</span> y sigue con el prompt siguiente.</td></tr><tr><td>La IA no responde o sale un error 401 o 402</td><td>La clave está mal pegada o llegó a su tope. Pídele otra al profesor y vuelve a conectarla en <em>Settings › Providers</em>.</td></tr><tr><td>Dice que no conoce al subagente</td><td>Cierra OpenCode del todo y ábrelo otra vez. Verifica que abriste la carpeta <span class="mono">mi-app</span> y que existe <span class="mono">.opencode/agents</span> con los siete archivos.</td></tr><tr><td>El coordinador escribe el código él mismo</td><td>Recuérdaselo: <span class="mono">No lo hagas tú. Usa los subagentes datos, backend y frontend, como dice AGENTS.md.</span></td></tr><tr><td>Al ejecutar <span class="mono">python app.py</span> sale un error</td><td>Copia el error de la terminal y dile: <span class="mono">Al ejecutar python app.py sale este error: [PEGA EL ERROR]. Usa el subagente backend para corregirlo sin cambiar SPEC.md.</span></td></tr><tr><td>Dice que <span class="mono">python</span> no se reconoce</td><td>Prueba con <span class="mono">py</span>. Si tampoco, instala Python desde <span class="mono">python.org/downloads</span> marcando <em>Add python.exe to PATH</em>, y abre una terminal nueva.</td></tr><tr><td>La página no abre en <span class="mono">localhost:5000</span></td><td>Revisa que la terminal con <span class="mono">python app.py</span> siga abierta y sin errores. Si dice que el puerto está ocupado, cierra las otras terminales.</td></tr><tr><td>Error de certificado o de conexión</td><td>Suele ser la red del salón. Conéctate a los datos de un celular y prueba de nuevo.</td></tr><tr><td>Nada de lo anterior funciona</td><td>Pasa al Plan B con Antigravity. Los pasos del método son los mismos.</td></tr></table>
+
+<h2 id="metodo">El método en una página</h2>
+<div class="tarjeta">
+<p>Esto es lo que te llevas. Sirve con cualquier herramienta de agentes, no solo con OpenCode.</p>
+<ul class="check">
+<li><strong>Reglas del proyecto</strong> escritas en un archivo (AGENTS.md): tecnología, capas y forma de trabajo.</li>
+<li><strong>Un buen problema</strong> y el conocimiento del negocio por escrito (NEGOCIO.md).</li>
+<li><strong>Especificación</strong> antes del código (SPEC.md): problema, usuarios, historias, criterios que se pueden comprobar y lo que no entra.</li>
+<li><strong>Plan</strong> con tareas pequeñas (PLAN.md).</li>
+<li><strong>Una historia a la vez.</strong></li>
+<li><strong>Quien prueba no es quien construye</strong> (QA.md), y una persona confirma con clics.</li>
+<li><strong>Bitácora</strong> de lo que se hizo (BITACORA.md).</li>
+<li><strong>Una persona aprueba cada paso.</strong> Los agentes proponen; el equipo decide.</li>
+</ul>
+<p style="margin-bottom:0"><strong>Límites que conviene tener claros.</strong> Los agentes a veces ignoran las reglas o dicen que algo funciona sin que sea cierto: por eso existen los puntos de aprobación. Y el tamaño de la especificación debe ir con el tamaño del problema: para un cambio pequeño, basta una especificación pequeña.</p>
+</div>
+
+<footer>Guía Plan A · OpenCode + OpenRouter. Los pasos del método son los mismos en el Plan A y en el Plan B; cambia la herramienta.</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copiar'); if(!b) return;
+  var t=document.getElementById(b.getAttribute('data-t')).textContent;
+  function ok(){b.textContent='Copiado';b.classList.add('listo');setTimeout(function(){b.textContent='Copiar';b.classList.remove('listo')},1800)}
+  function viejo(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){b.textContent='Selecciona y copia a mano'}document.body.removeChild(a)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,viejo)}else{viejo()}
+});
+</script></body></html>

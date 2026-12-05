@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Formulario de registro -->
+<div class="form-container">
+    <h2 class="form-title">Registrar Movimiento</h2>
+
+    {% if error_mensaje %}
+    <div class="error-message">
+        <strong>Error:</strong> {{ error_mensaje }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- Selector de tipo (Ingreso/Gasto) -->
+        <div class="type-selector">
+            <button type="button" class="type-button income active" data-type="ingreso">
+                ➕ Ingreso
+            </button>
+            <button type="button" class="type-button expense" data-type="gasto">
+                ➖ Gasto
+            </button>
+        </div>
+        <input type="hidden" id="tipo-hidden" name="tipo" value="ingreso">
+
+        <!-- Primera fila: Fecha y Descripción -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="fecha">Fecha *</label>
+                <input type="date" id="fecha" name="fecha" required>
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripción *</label>
+                <input type="text" id="descripcion" name="descripcion" placeholder="Ej: Almuerzo" required>
+            </div>
+        </div>
+
+        <!-- Segunda fila: Valor y Categoría -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="valor">Valor *</label>
+                <input type="number" id="valor" name="valor" placeholder="0.00" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Categoría *</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="esenciales">Esenciales (50%)</option>
+                    <option value="disfrute">Disfrute (30%)</option>
+                    <option value="ahorro">Ahorro (20%)</option>
+                    <option value="colchon">Colchón de emergencia</option>
+                    <option value="renta-fija">Renta fija</option>
+                    <option value="renta-variable">Renta variable</option>
+                    <option value="imprevistos">Imprevistos</option>
+                    <option value="por-clasificar">Por clasificar</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Botón de envío -->
+        <button type="submit" class="form-submit">💾 Guardar Movimiento</button>
+    </form>
+</div>
+
+<!-- Lista de movimientos -->
+<div class="table-container">
+    <h2 class="table-title">Histórico de Movimientos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Descripción</th>
+                <th>Categoría</th>
+                <th>Valor</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if movimientos %}
+                {% for mov in movimientos %}
+                <tr>
+                    <td class="td-date">{{ mov['fecha'] }}</td>
+                    <td class="td-description">{{ mov['descripcion'] }}</td>
+                    <td>
+                        <span class="td-category {% if mov['categoria'] == 'esenciales' %}esenciales{% elif mov['categoria'] == 'disfrute' %}disfrute{% elif mov['categoria'] == 'ahorro' %}ahorro{% elif mov['categoria'] == 'colchon' %}colchon{% elif mov['categoria'] == 'renta-fija' %}renta-fija{% elif mov['categoria'] == 'renta-variable' %}renta-variable{% elif mov['categoria'] == 'imprevistos' %}imprevistos{% else %}por-clasificar{% endif %}">
+                            {{ mov['categoria']|capitalize }}
+                        </span>
+                    </td>
+                    <td class="td-value {% if mov['valor'] > 0 %}positive{% else %}negative{% endif %}">
+                        {% if mov['valor'] > 0 %}+{% endif %}${{ "%.2f"|format(mov['valor']) }}
+                    </td>
+                    <td>
+                        <span class="status-badge {% if mov['tipo'] == 'ingreso' %}success{% else %}danger{% endif %}">
+                            {{ mov['tipo'] }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: #999; padding: 30px;">
+                    No hay movimientos registrados aún. ¡Comienza a registrar!
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Selector de tipo Ingreso/Gasto
+    document.querySelectorAll('.type-button').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remover clase active de todos
+            document.querySelectorAll('.type-button').forEach(b => b.classList.remove('active'));
+            
+            // Agregar clase active al clickeado
+            this.classList.add('active');
+            
+            // Actualizar valor oculto
+            const tipo = this.dataset.type;
+            document.getElementById('tipo-hidden').value = tipo;
+            
+            // Cambiar clase del botón
+            if (tipo === 'ingreso') {
+                this.classList.remove('expense');
+                this.classList.add('income');
+            } else {
+                this.classList.remove('income');
+                this.classList.add('expense');
+            }
+        });
+    });
+
+    // Inicializar tipo como ingreso
+    document.getElementById('tipo-hidden').value = 'ingreso';
+</script>
+{% endblock %}

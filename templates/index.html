@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <h2 style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 30px;">📊 Resumen del Mes</h2>
+
+    <!-- Tarjetas de resumen: Ingresos, Gastos, Disponible -->
+    <div class="cards-grid">
+        <div class="card card-summary">
+            <div class="summary-label">Ingresos Totales</div>
+            <div class="summary-value">${{ "%.2f"|format(resumen.ingresos_totales) }}</div>
+            <div class="summary-unit">Este mes</div>
+        </div>
+
+        <div class="card card-summary warning">
+            <div class="summary-label">Gastos Totales</div>
+            <div class="summary-value">${{ "%.2f"|format(resumen.gastos_totales) }}</div>
+            <div class="summary-unit">Comprometido</div>
+        </div>
+
+        <div class="card card-summary secondary">
+            <div class="summary-label">Disponible</div>
+            <div class="summary-value">${{ "%.2f"|format(resumen.disponible) }}</div>
+            <div class="summary-unit">Para gastar</div>
+        </div>
+    </div>
+
+    <!-- Regla 50/30/20 -->
+    <h2 style="font-size: 24px; font-weight: 700; color: #1f2937; margin-top: 40px; margin-bottom: 24px;">💰 Regla 50/30/20</h2>
+    
+    <div class="cards-grid">
+        <!-- Esenciales (50%) -->
+        <div class="card">
+            <div class="rule-label">Esenciales (50%)</div>
+            <div class="rule-percentage">{{ resumen.esenciales_porcentaje }}%</div>
+            <div class="rule-amount">Gastado: ${{ "%.2f"|format(resumen.esenciales_monto) }}</div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ [resumen.esenciales_porcentaje, 100]|min }}%"></div>
+            </div>
+            
+            <div class="rule-status">
+                <span>Meta: ${{ "%.2f"|format(resumen.esenciales_meta) }}</span>
+                <span class="status-badge {% if resumen.esenciales_ok %}success{% else %}danger{% endif %}">
+                    {% if resumen.esenciales_ok %}✓ OK{% else %}⚠ Exceso{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- Disfrute (30%) -->
+        <div class="card">
+            <div class="rule-label">Disfrute (30%)</div>
+            <div class="rule-percentage">{{ resumen.disfrute_porcentaje }}%</div>
+            <div class="rule-amount">Gastado: ${{ "%.2f"|format(resumen.disfrute_monto) }}</div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill secondary" style="width: {{ [resumen.disfrute_porcentaje, 100]|min }}%"></div>
+            </div>
+            
+            <div class="rule-status">
+                <span>Meta: ${{ "%.2f"|format(resumen.disfrute_meta) }}</span>
+                <span class="status-badge {% if resumen.disfrute_ok %}success{% else %}danger{% endif %}">
+                    {% if resumen.disfrute_ok %}✓ OK{% else %}⚠ Exceso{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- Ahorro + Inversión (20%) -->
+        <div class="card">
+            <div class="rule-label">Ahorro + Inversión (20%)</div>
+            <div class="rule-percentage">{{ resumen.ahorro_porcentaje }}%</div>
+            <div class="rule-amount">Guardado: ${{ "%.2f"|format(resumen.ahorro_monto) }}</div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill warning" style="width: {{ [resumen.ahorro_porcentaje, 100]|min }}%"></div>
+            </div>
+            
+            <div class="rule-status">
+                <span>Meta: ${{ "%.2f"|format(resumen.ahorro_meta) }}</span>
+                <span class="status-badge {% if resumen.ahorro_ok %}success{% else %}danger{% endif %}">
+                    {% if resumen.ahorro_ok %}✓ OK{% else %}⚠ Bajo{% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Colchón de Emergencia -->
+    <h2 style="font-size: 24px; font-weight: 700; color: #1f2937; margin-top: 40px; margin-bottom: 24px;">🛟 Colchón de Emergencia</h2>
+    
+    <div class="cards-grid">
+        <div class="card">
+            <div class="rule-label">Meses de Cobertura</div>
+            <div class="rule-percentage">{{ resumen.colchon_meses }}</div>
+            <div class="rule-amount">Total ahorrado: ${{ "%.2f"|format(resumen.colchon_total) }}</div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill secondary" style="width: {{ [resumen.colchon_porcentaje, 100]|min }}%"></div>
+            </div>
+            
+            <div class="rule-status">
+                <span>Meta: 3 a 6 meses</span>
+                <span class="status-badge {% if resumen.colchon_ok %}success{% else %}danger{% endif %}">
+                    {% if resumen.colchon_ok %}✓ Seguro{% else %}⚠ Insuficiente{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="rule-label">Gastos Esenciales Promedio</div>
+            <div class="rule-percentage">${{ "%.2f"|format(resumen.esenciales_promedio) }}</div>
+            <div class="rule-amount">Base para cálculo de colchón</div>
+            
+            <div style="padding: 20px 0; text-align: center; color: #999;">
+                <p>Mantén un fondo para 3 a 6 meses de gastos esenciales</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nota informativa -->
+    <div style="background-color: #f0f9ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px; margin-top: 30px; color: #0c4a6e;">
+        <strong>💡 Consejo:</strong> La regla 50/30/20 es una guía para equilibrar tus finanzas. 
+        50% en esenciales, 30% en disfrute y 20% en ahorro + inversión. 
+        Visualiza tu progreso y ajusta según sea necesario.
+    </div>
+</div>
+{% endblock %}

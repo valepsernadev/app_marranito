@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marranito - Panel Financiero</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <h1 class="navbar-title">🐷 Marranito</h1>
+            <nav class="navbar-menu">
+                <a href="/" class="nav-link">Resumen</a>
+                <a href="/movimientos" class="nav-link">Movimientos</a>
+            </nav>
+        </div>
+    </header>
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
